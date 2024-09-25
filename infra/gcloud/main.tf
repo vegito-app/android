@@ -6,6 +6,28 @@ module "cdn" {
   region       = var.region
 }
 
+module "secrets" {
+  source       = "./secrets"
+  project_id   = var.project_id
+  project_name = var.project_name
+  region       = var.region
+
+  ui_firebase_secret_id   = var.ui_firebase_secret_id
+  ui_googlemaps_secret_id = var.ui_googlemaps_secret_id
+
+  GOOGLE_MAPS_API_KEY = var.GOOGLE_MAPS_API_KEY
+
+  FIREBASE_API_KEY             = var.FIREBASE_API_KEY
+  FIREBASE_AUTH_DOMAIN         = var.FIREBASE_AUTH_DOMAIN
+  FIREBASE_DATABASE_URL        = var.FIREBASE_DATABASE_URL
+  FIREBASE_PROJECT_ID          = var.FIREBASE_PROJECT_ID
+  FIREBASE_STORAGE_BUCKET      = var.FIREBASE_STORAGE_BUCKET
+  FIREBASE_MESSAGING_SENDER_ID = var.FIREBASE_MESSAGING_SENDER_ID
+  FIREBASE_APP_ID              = var.FIREBASE_APP_ID
+
+  GOOGLE_CLOUD_WEB_IDP_GOOGLE_OAUTH_SECRET = var.GOOGLE_CLOUD_WEB_IDP_GOOGLE_OAUTH_SECRET
+  # create_secret                            = var.create_secret
+}
 
 resource "google_project_service" "utrade" {
   provider = google-beta.no_user_project_override

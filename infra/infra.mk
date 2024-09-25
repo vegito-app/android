@@ -1,3 +1,5 @@
+-include infra/gcloud/gcloud.mk
+
 TF_VAR_FIREBASE_API_KEY=$(UTRADE_FIREBASE_API_KEY)
 TF_VAR_FIREBASE_AUTH_DOMAIN=$(UTRADE_FIREBASE_AUTH_DOMAIN)
 TF_VAR_FIREBASE_DATABASE_URL=$(UTRADE_FIREBASE_DATABASE_URL)
@@ -13,7 +15,7 @@ TERRAFORM = \
 	TF_VAR_google_cloud_idp_google_web_auth_secret=$(GOOGLE_CLOUD_WEB_IDP_GOOGLE_OAUTH_SECRET) \
 	TF_VAR_application_image=$(BACKEND_IMAGE) \
 	TF_VAR_create_secret=true \
-	terraform -chdir=./gcloud
+	terraform -chdir=./infra
 
 terraform-init: $(GOOGLE_CLOUD_APPLICATION_CREDENTIALS)
 	@$(TERRAFORM) init --upgrade

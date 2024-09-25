@@ -111,7 +111,8 @@ RUN mkdir -p $ANDROID_SDK/cmdline-tools/ \
     && curl -o sdk.zip -L https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip \
     && unzip sdk.zip && rm sdk.zip \
     && mv cmdline-tools latest \
-    && yes | sdkmanager --licenses
+    && yes | sdkmanager --licenses \
+    && sdkmanager "platform-tools" "platforms;android-30"
 
 # ENV ANDROID_HOME=$HOME/Library/Android/sdk
 ENV PATH=$PATH:$ANDROID_HOME/emulator
@@ -184,4 +185,4 @@ RUN sudo ln -sf /usr/bin/bash /bin/sh
 
 ENV DISPLAY=":1"
 
-COPY dev-entrypoint.sh /usr/local/bin/
+COPY local/dev-entrypoint.sh /usr/local/bin/

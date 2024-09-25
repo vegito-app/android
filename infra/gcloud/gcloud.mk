@@ -1,4 +1,4 @@
-GOOGLE_CLOUD_APPLICATION_CREDENTIALS := $(CURDIR)/gcloud/google-cloud-credentials
+GOOGLE_CLOUD_APPLICATION_CREDENTIALS := $(CURDIR)/infra/gcloud-credentials
 
 google-application-credentials:
 	@bash -c 'echo -n $$GOOGLE_CLOUD_CREDENTIALS' | jq > $(GOOGLE_CLOUD_APPLICATION_CREDENTIALS)
@@ -60,7 +60,7 @@ gcloud-auth-func-deploy:
 	  --gen2 \
 	  --region=$(REGION) \
 	  --runtime=go122 \
-	  --source=$(CURDIR)/gcloud/infra/auth \
+	  --source=$(CURDIR)/infra/gcloud/auth \
 	  --entry-point=idp.go \
 	  --trigger-http
 .PHONY: gcloud-auth-func-deploy
@@ -73,7 +73,8 @@ gcloud-services-apis-enable: $(GOOGLE_SERVICES_API:%=gcloud-services-enable-%-ap
 gcloud-services-apis-disable: $(GOOGLE_SERVICES_API:%=gcloud-services-disable-%-api)
 .PHONY: gcloud-services-apis-disable
 
-FIREBASE_ADMINSDK_SERVICEACCOUNT = firebase-adminsdk-vxdj8@utrade-taxi-run-0.iam.gserviceaccount.com
+FIREBASE_ADMINSDK_SERVICEACCOUNT = \
+  firebase-adminsdk-vxdj8@utrade-taxi-run-0.iam.gserviceaccount.com
 
 gcloud-firebase-adminsdk-serviceaccount-roles-list:
 	@gcloud projects get-iam-policy $(PROJECT_ID) \
@@ -103,7 +104,7 @@ gcloud-storage-admins: $(ADMIN_DEVELOPPER_MEMBERS:%=gcloud-%-storage-admin)
 .PHONY: gcloud-storage-admins
 
 gcloud-infra-auth-npm-install:
-	@cd gcloud/infra/auth && npm install
+	@cd infra/gcloud/auth && npm install
 .PHONY: gcloud-infra-auth-npm-install
 
 -include gcloud/terraform.mk

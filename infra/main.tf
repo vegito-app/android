@@ -3,7 +3,7 @@ output "project" {
 }
 
 module "infra" {
-  source = "./infra"
+  source = "./gcloud"
 
   application_image       = var.application_image
   billing_account         = var.billing_account
@@ -12,16 +12,6 @@ module "infra" {
   region                  = var.region
   repository_id           = var.repository_id
   public_repository_id    = var.public_repository_id
-  ui_firebase_secret_id   = var.ui_firebase_secret_id
-  ui_googlemaps_secret_id = var.ui_googlemaps_secret_id
-}
-
-module "secrets" {
-  source       = "./secrets"
-  project_id   = var.project_id
-  project_name = var.project_name
-  region       = var.region
-
   ui_firebase_secret_id   = var.ui_firebase_secret_id
   ui_googlemaps_secret_id = var.ui_googlemaps_secret_id
 
@@ -36,7 +26,7 @@ module "secrets" {
   FIREBASE_APP_ID              = var.FIREBASE_APP_ID
 
   GOOGLE_CLOUD_WEB_IDP_GOOGLE_OAUTH_SECRET = var.GOOGLE_CLOUD_WEB_IDP_GOOGLE_OAUTH_SECRET
-  create_secret                            = var.create_secret
+  # create_secret                            = var.create_secret
 }
 
 # Creates a new Google Cloud project.
@@ -78,5 +68,5 @@ output "tf_state_bucket_url" {
 
 output "gcp_creds_client_email" {
   description = "Project docker container Registry."
-  value       = jsondecode(file("./google-cloud-credentials"))["client_email"]
+  value       = jsondecode(file("./gcloud-credentials"))["client_email"]
 }

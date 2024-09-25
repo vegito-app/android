@@ -6,7 +6,7 @@ volumes:
 services:
   dev:
     container_name: dev
-    image: ${BUILDER_IMAGE:-us-central1-docker.pkg.dev/utrade-taxi-run-0/docker-repository-public/main:latest-builder}
+    image: ${BUILDER_IMAGE:-us-central1-docker.pkg.dev/utrade-taxi-run-0/docker-repository-public/utrade:latest-builder}
     entrypoint: dev-entrypoint.sh
     env_file:
       - .env
@@ -40,11 +40,16 @@ services:
       - firebase-emulators
   firebase-emulators:
     container_name: firebase-emulators
-    image: ${FIREBASE_EMULATORS_IMAGE:-us-central1-docker.pkg.dev/utrade-taxi-run-0/docker-repository-public/main:latest-firebase-emulators}
+    image: ${FIREBASE_EMULATORS_IMAGE:-us-central1-docker.pkg.dev/utrade-taxi-run-0/docker-repository-public/utrade:latest-firebase-emulators}
     # Cannot build while Dockerfile base image (see FROM ...) is using new local builder image (for conveniance and accuracy) that could not be pulled yet.
     # build: NOT
     env_file:
       - .env
+    build:
+      context: .
+      dockerfile: ./firebase/Dockerfile
+      args:
+        builder_image: ${LATEST_BUILDER_IMAGE:-us-central1-docker.pkg.dev/utrade-taxi-run-0/docker-repository-public/utrade:latest-builder}
     environment:
       FIREBASE_AUTH_EMULATOR_HOST: http://localhost:9099
       FIRESTORE_EMULATOR_HOST: http://localhost:8090
@@ -78,12 +83,16 @@ services:
       '
     networks:
       dev:
-  vnc-android-studio:
-    container_name: vnc-android-studio
-    image: ${ANDROID_STUDIO_IMAGE:-us-central1-docker.pkg.dev/utrade-taxi-run-0/docker-repository-public/main:vnc-android-studio}
+  android-studio:
+    container_name: android-studio
+    image: ${ANDROID_STUDIO_IMAGE:-us-central1-docker.pkg.dev/utrade-taxi-run-0/docker-repository-public/utrade:android-studio}
     build:
       context: .
-      dockerfile: ./local/android/vnc-studio.Dockerfile
+      dockerfile: ./android/Dockerfile
+      args:
+        builder_image: ${LATEST_BUILDER_IMAGE:-us-central1-docker.pkg.dev/utrade-taxi-run-0/docker-repository-public/utrade:latest-builder}
+    env_file:
+      - .env
     environment:
       DISPALY_RESOLUTION: "${DISPALY_RESOLUTION:-1440x900}"
     command: |

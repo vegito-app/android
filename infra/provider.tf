@@ -9,7 +9,7 @@ terraform {
 }
 
 provider "google" {
-  credentials = file("./google-cloud-credentials")
+  credentials = file("./gcloud-credentials")
   project     = var.project_id
   region      = var.region
 }

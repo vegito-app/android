@@ -9,7 +9,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/7d4b9/utrade/gcloud/infra/auth/firebase"
+	"github.com/7d4b9/utrade/infra/gcloud/auth/firebase"
 	"github.com/rs/zerolog/log"
 
 	_ "github.com/GoogleCloudPlatform/functions-framework-go/funcframework"

@@ -1,4 +1,4 @@
-module github.com/7d4b9/utrade/gcloud/infra/auth
+module github.com/7d4b9/utrade/infra/gcloud/auth
 
 go 1.22
 
