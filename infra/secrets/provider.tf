@@ -3,13 +3,13 @@ terraform {
   required_providers {
     google = {
       source  = "hashicorp/google"
-      version = "~> 6.5.0"
+      version = "~> 6.7.0"
     }
   }
 }
 
 provider "google" {
-  credentials = file("./gcloud-credentials")
+  credentials = file(var.google_credentials_file)
   project     = var.project_id
   region      = var.region
 }
