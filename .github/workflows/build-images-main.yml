@@ -12,7 +12,7 @@ jobs:
   build-and-push-images:
     runs-on: self-hosted
     env:
-      GCLOUD_PROJECT_ID: moov-438615
+      INFRA_ENV: prod
 
     steps:
       - name: Checkout repository
@@ -34,10 +34,10 @@ jobs:
           credentials_json: ${{ secrets.GCLOUD_SERVICE_KEY }}
       - name: Set up Cloud SDK
         run: |
-          gcloud config set project ${{ env.GCLOUD_PROJECT_ID }}
+          make gcloud-config-set-project
       - name: Configure Docker for GCR
         run: |
-          gcloud auth configure-docker europe-west1-docker.pkg.dev
+          make gcloud-auth-docker
       - name: Set up Docker Buildx
         # uses: docker/setup-buildx-action@v3
         run: |
