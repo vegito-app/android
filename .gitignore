@@ -1,6 +1,6 @@
 .flutter
 *credentials*
-_*
+_**
 ._*
 *backup*
 vendor
@@ -75,3 +75,5 @@ GoogleService-Info.plist
 tests/output
 ephemeral
 .secret
+.vault*
+.caches
