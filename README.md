@@ -27,11 +27,11 @@ Installation instructions for Debian + NVIDIA drivers on your host are provided 
 Clone this repo and launch the devcontainer in VSCode.  
 Run `make help` for available targets.
 
-## Local Docker Based Development Environment + GPU features 
+## Local Docker Based Development Environment + GPU features
 
 ![image](https://github.com/user-attachments/assets/2b24c0b6-d77d-45d1-a16d-e8b2b134601b)
 
-Integrate this repository into your project as a folder *local* or *.local* or *dev*, etc ... 
+Integrate this repository into your project as a folder _local_ or _.local_ or _dev_, etc ...
 
 Example using git subtree:
 
@@ -104,14 +104,14 @@ Welcome to **DevLocal-Docker**, a fully portable, GPU-accelerated local developm
 
 ## 📦 Components
 
-| Layer              | Stack                                                      |
-|--------------------|------------------------------------------------------------|
-| 🧰 Base            | Debian 12 + Docker + NVIDIA Container Toolkit              |
-| 🧠 GPU             | NVIDIA RTX / CUDA-enabled environment                      |
-| 📱 Mobile Dev      | Android SDK, Emulator, Flutter SDK                         |
-| 🧠 SSR             | V8Go + React SSR                                           |
-| 🎮 GUI Headless    | Xorg + Openbox + Xpra with web VNC support                 |
-| 🧪 Testing         | Automated emulator testing via `glxinfo`, `adb`, etc.      |
+| Layer           | Stack                                                 |
+| --------------- | ----------------------------------------------------- |
+| 🧰 Base         | Debian 12 + Docker + NVIDIA Container Toolkit         |
+| 🧠 GPU          | NVIDIA RTX / CUDA-enabled environment                 |
+| 📱 Mobile Dev   | Android SDK, Emulator, Flutter SDK                    |
+| 🧠 SSR          | V8Go + React SSR                                      |
+| 🎮 GUI Headless | Xorg + Openbox + Xpra with web VNC support            |
+| 🧪 Testing      | Automated emulator testing via `glxinfo`, `adb`, etc. |
 
 ---
 
@@ -174,6 +174,7 @@ Use:
 ```bash
 make gcloud-auth-login-sa
 ```
+
 ---
 
 ## 🧰 Local Services: Available Commands
@@ -196,7 +197,7 @@ The same logic applies to:
 
 #### Next steps
 
-* Add a VPN and/or SSH container to the container set to provide an integrated entrypoint usable from the internet with minimal configuration.
+- Add a VPN and/or SSH container to the container set to provide an integrated entrypoint usable from the internet with minimal configuration.
 
 ---
 
@@ -210,7 +211,7 @@ The same logic applies to:
 
 ## 📜 License
 
-MIT — use freely, contribute openly, and stay sharp – see the [LICENSE](./LICENSE) file. 
+MIT — use freely, contribute openly, and stay sharp – see the [LICENSE](./LICENSE) file.
 
 ---
 

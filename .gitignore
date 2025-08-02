@@ -83,5 +83,5 @@ build/
 *.tmp
 _*
 .vscode/
-vscode.code-workspace
 .docker-compose*override*
+gcloud-credentials.json
