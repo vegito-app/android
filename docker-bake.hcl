@@ -1,82 +1,35 @@
-variable "LOCAL_BUILDER_IMAGE_VERSION" {
-  default = notequal("latest", VERSION) ? "${VEGITO_LOCAL_PUBLIC_IMAGES_BASE}:builder-${VERSION}" : ""
+variable "LOCAL_ANDROID_APK_RUNNER_EMULATOR_IMAGE_LATEST" {
+  default = "${VEGITO_LOCAL_PUBLIC_IMAGES_BASE}:local-android-emulator-latest"
 }
 
-variable "LOCAL_BUILDER_IMAGE_LATEST" {
-  default = "${VEGITO_LOCAL_PUBLIC_IMAGES_BASE}:builder-latest"
-}
-
-variable "LOCAL_DIR" {
-  default = "."
-}
-
-variable "LOCAL_BUILDER_IMAGE_DOCKER_BUILDX_CACHE_WRITE" {
-  description = "local write cache for builder image build"
-}
-
-variable "LOCAL_BUILDER_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_READ" {
-  description = "local read cache for builder image build (cannot be used before first write)"
-}
-
-variable "LOCAL_BUILDER_REGISTRY_CACHE_IMAGE" {
-  default = "${VEGITO_LOCAL_PUBLIC_IMAGES_BASE}/cache/builder"
-}
-
-target "builder-ci" {
-  args = {
-    docker_buildx_version  = DOCKER_BUILDX_VERSION
-    docker_compose_version = DOCKER_COMPOSE_VERSION
-    docker_version         = DOCKER_VERSION
-    go_version             = GO_VERSION
-    k9s_version            = K9S_VERSION
-    kubectl_version        = KUBECTL_VERSION
-    node_version           = NODE_VERSION
-    nvm_version            = NVM_VERSION
-    oh_my_zsh_version      = OH_MY_ZSH_VERSION
-    terraform_version      = TERRAFORM_VERSION
-  }
-  context = LOCAL_DIR
-  dockerfile = "Dockerfile"
-  tags = [
-    LOCAL_BUILDER_IMAGE_LATEST,
-    notequal("", VERSION) ? LOCAL_BUILDER_IMAGE_VERSION : "",
+group "local-android-builder-host-arch-load" {
+  description = "Build and push Android Studio images"
+  targets = [
+    "local-android-emulator",
+    "local-android-flutter",
   ]
-  cache-from = [
-    USE_REGISTRY_CACHE ? "type=registry,ref=${LOCAL_BUILDER_REGISTRY_CACHE_IMAGE}" : "",
-    "type=inline,ref=${LOCAL_BUILDER_IMAGE_LATEST}",
-    LOCAL_BUILDER_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_READ,
-  ]
-  cache-to = [
-    USE_REGISTRY_CACHE ? "type=registry,ref=${LOCAL_BUILDER_REGISTRY_CACHE_IMAGE},mode=max" : "type=inline"
-  ]
-  platforms  = platforms
 }
 
-target "builder" {
-  args = {
-    docker_buildx_version  = DOCKER_BUILDX_VERSION
-    docker_compose_version = DOCKER_COMPOSE_VERSION
-    docker_version         = DOCKER_VERSION
-    go_version             = GO_VERSION
-    k9s_version            = K9S_VERSION
-    kubectl_version        = KUBECTL_VERSION
-    oh_my_zsh_version      = OH_MY_ZSH_VERSION
-    node_version           = NODE_VERSION
-    nvm_version            = NVM_VERSION
-    terraform_version      = TERRAFORM_VERSION
-  }
-  context = LOCAL_DIR
-  dockerfile = "Dockerfile"
-  tags = [
-    LOCAL_BUILDER_IMAGE_LATEST,
-    notequal("", VERSION) ? LOCAL_BUILDER_IMAGE_VERSION : "",
+group "local-android-builder-multi-arch-push" {
+  description = "Build and push Android Studio images"
+  targets = [
+    "local-android-emulator",
+    "local-android-flutter",
   ]
-  cache-from = [
-    USE_REGISTRY_CACHE ? "type=registry,ref=${LOCAL_BUILDER_REGISTRY_CACHE_IMAGE}" : "",
-    LOCAL_BUILDER_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_READ,
-    "type=inline,ref=${LOCAL_BUILDER_IMAGE_LATEST}",
+}
+
+group "local-android-services-host-arch-load" {
+  description = "Build and push Android Studio images"
+  targets = [
+    "local-android-studio-ci",
+    "local-android-appium-ci",
   ]
-  cache-to = [
-    USE_REGISTRY_CACHE ? "type=registry,ref=${LOCAL_BUILDER_REGISTRY_CACHE_IMAGE},mode=max" : LOCAL_BUILDER_IMAGE_DOCKER_BUILDX_CACHE_WRITE
+}
+
+group "local-android-services-multi-arch-push" {
+  description = "Build and push Android Studio images"
+  targets = [
+    "local-android-studio-ci",
+    "local-android-appium-ci",
   ]
 }
