@@ -57,6 +57,19 @@ node_modules/
 .dataconnect
 
 vscode.code-workspace
-
+build
 google-services.json
 GoogleService-Info.plist
+.containers
+.dart_tool
+.idea
+.gradle
+.docker-compose*
+*-trivy-report.html
+*.make-logs
+.vscode
+*.apk*
+*.aab*
+*key.keystore*
+tests/output
+ephemeral
