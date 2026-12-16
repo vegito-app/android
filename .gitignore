@@ -85,3 +85,6 @@ _*
 .vscode/
 .docker-compose*override*
 gcloud-credentials.json
+
+docker-graphs/
+docker-tags.md
