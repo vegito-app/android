@@ -26,6 +26,6 @@ bg_pids+=("$!")
 socat TCP-LISTEN:5723,fork,reuseaddr TCP:android-appium:4723 >> /tmp/socat-android-appium-adb-4723.log 2>&1 &
 bg_pids+=("$!")
 
-docker_compose=${LOCAL_DOCKER_COMPOSE:-docker compose -f ${LOCAL_DIR}/docker-compose.yml}
+docker_compose=${VEGITO_DOCKER_COMPOSE:-docker compose -f ${VEGITO_ANDROID_DIR}/docker-compose.yml}
 
 ${docker_compose} up android-appium 2>&1

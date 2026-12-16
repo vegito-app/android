@@ -1,36 +1,36 @@
-export LOCAL_ANDROID_DIR ?= $(CURDIR)
+export VEGITO_ANDROID_DIR ?= $(CURDIR)
 
-LOCAL_ANDROID_APK_RUNNER_EMULATOR_IMAGE ?= ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-$(VERSION)
+LOCAL_ANDROID_APK_RUNNER_EMULATOR_IMAGE ?= ${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-$(VERSION)
 
--include $(LOCAL_ANDROID_DIR)/appium/appium.mk
--include $(LOCAL_ANDROID_DIR)/emulator/emulator.mk
--include $(LOCAL_ANDROID_DIR)/studio/studio.mk
+-include $(VEGITO_ANDROID_DIR)/appium/appium.mk
+-include $(VEGITO_ANDROID_DIR)/emulator/emulator.mk
+-include $(VEGITO_ANDROID_DIR)/studio/studio.mk
 
-LOCAL_ANDROID_DOCKER_BAKE_GROUPS ?= \
+VEGITO_ANDROID_DOCKER_BAKE_GROUPS ?= \
   runners \
   builders \
   services
 
 local-android-docker-images: 
-	@$(MAKE) -j $(LOCAL_ANDROID_DOCKER_BAKE_GROUPS:%=local-android-%-group)
+	@$(MAKE) -j $(VEGITO_ANDROID_DOCKER_BAKE_GROUPS:%=local-android-%-group)
 .PHONY: local-android-docker-images
 
-$(LOCAL_ANDROID_DOCKER_BAKE_GROUPS:%=local-android-%-group): vegito-docker-buildx-setup
+$(VEGITO_ANDROID_DOCKER_BAKE_GROUPS:%=local-android-%-group): vegito-docker-buildx-setup
 	@echo Showing docker images build configuration for buildx bake group $(@:%-group=%)
-	@$(LOCAL_DOCKER_BUILDX_BAKE) --print $(@:%-group=%)
+	@$(VEGITO_DOCKER_BUILDX_BAKE) --print $(@:%-group=%)
 	@echo Building and pushing the docker images for buildx bake group $(@:%-group=%)
-	@$(LOCAL_DOCKER_BUILDX_BAKE) --load $(@:%-group=%)
-.PHONY: $(LOCAL_ANDROID_DOCKER_BAKE_GROUPS:%=local-android-%-group)
+	@$(VEGITO_DOCKER_BUILDX_BAKE) --load $(@:%-group=%)
+.PHONY: $(VEGITO_ANDROID_DOCKER_BAKE_GROUPS:%=local-android-%-group)
 
-local-android-docker-images-ci: $(LOCAL_ANDROID_DOCKER_BAKE_GROUPS:%=local-android-%-group-ci)
+local-android-docker-images-ci: $(VEGITO_ANDROID_DOCKER_BAKE_GROUPS:%=local-android-%-group-ci)
 .PHONY: local-android-docker-images-ci
 
-$(LOCAL_ANDROID_DOCKER_BAKE_GROUPS:%=local-android-%-group-ci): vegito-docker-buildx-setup
+$(VEGITO_ANDROID_DOCKER_BAKE_GROUPS:%=local-android-%-group-ci): vegito-docker-buildx-setup
 	@echo Showing CI docker images build configuration for buildx bake group $(@:%-group-ci=%-ci)
-	@$(LOCAL_DOCKER_BUILDX_BAKE) --print $(@:%-group-ci=%-ci)
+	@$(VEGITO_DOCKER_BUILDX_BAKE) --print $(@:%-group-ci=%-ci)
 	@echo Building and pushing the docker images for buildx bake group $(@:%-group-ci=%-ci)
-	@$(LOCAL_DOCKER_BUILDX_BAKE) --push $(@:%-group-ci=%-ci)
-.PHONY: $(LOCAL_ANDROID_DOCKER_BAKE_GROUPS:%=local-android-%-group-ci)
+	@$(VEGITO_DOCKER_BUILDX_BAKE) --push $(@:%-group-ci=%-ci)
+.PHONY: $(VEGITO_ANDROID_DOCKER_BAKE_GROUPS:%=local-android-%-group-ci)
 
 LOCAL_ANDROID_DOCKER_BUILDX_BAKE_IMAGES ?= \
   appium \
@@ -39,16 +39,16 @@ LOCAL_ANDROID_DOCKER_BUILDX_BAKE_IMAGES ?= \
 
 $(LOCAL_ANDROID_DOCKER_BUILDX_BAKE_IMAGES:%=local-android-%-image): vegito-docker-buildx-setup
 	@echo Showing docker images build configuration for buildx bake target $(@:%-image=%)
-	@$(LOCAL_DOCKER_BUILDX_BAKE) --print $(@:%-image=%)
+	@$(VEGITO_DOCKER_BUILDX_BAKE) --print $(@:%-image=%)
 	@echo Building and loading the docker image for buildx bake target $(@:%-image=%)
-	@$(LOCAL_DOCKER_BUILDX_BAKE) --load $(@:%-image=%)
+	@$(VEGITO_DOCKER_BUILDX_BAKE) --load $(@:%-image=%)
 .PHONY: $(LOCAL_ANDROID_DOCKER_BUILDX_BAKE_IMAGES:%=local-android-%-image)
 
 $(LOCAL_ANDROID_DOCKER_BUILDX_BAKE_IMAGES:%=local-android-%-image-ci): vegito-docker-buildx-setup
 	@echo Showing CI build configuration for docker bake target $(@:%-image-ci=%-ci)
-	@$(LOCAL_DOCKER_BUILDX_BAKE) --print $(@:%-image-ci=%-ci)
+	@$(VEGITO_DOCKER_BUILDX_BAKE) --print $(@:%-image-ci=%-ci)
 	@echo Building and pushing the docker image for buildx bake target $(@:%-image-ci=%-ci)
-	@$(LOCAL_DOCKER_BUILDX_BAKE) --push $(@:%-image-ci=%-ci)
+	@$(VEGITO_DOCKER_BUILDX_BAKE) --push $(@:%-image-ci=%-ci)
 .PHONY: $(LOCAL_ANDROID_DOCKER_BUILDX_BAKE_IMAGES:%=local-android-%-image-ci)
 
 LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES ?= \
@@ -62,37 +62,37 @@ $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=android-%):
 $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=local-android-%-container-rm): 
 	@echo "Removing container for $(@:local-%-container-rm=%)"
 	@$(MAKE) $(@:%-rm=%-stop)
-	@$(LOCAL_DOCKER_COMPOSE) rm -f $(@:local-%-container-rm=%)
+	@$(VEGITO_DOCKER_COMPOSE) rm -f $(@:local-%-container-rm=%)
 .PHONY: $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=local-android-%-container-rm)
 
 $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=local-android-%-container-start):
 	@echo "Starting container for $(@:local-%-container-start=%)"
-	@-$(LOCAL_DOCKER_COMPOSE) start $(@:local-%-container-start=%) 2>/dev/null
+	@-$(VEGITO_DOCKER_COMPOSE) start $(@:local-%-container-start=%) 2>/dev/null
 .PHONY: $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=local-android-%-container-start)
 
 $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=local-android-%-container-stop):
 	@echo "Stopping container for $(@:local-%-container-stop=%)"
-	@-$(LOCAL_DOCKER_COMPOSE) stop $(@:local-%-container-stop=%) 2>/dev/null
+	@-$(VEGITO_DOCKER_COMPOSE) stop $(@:local-%-container-stop=%) 2>/dev/null
 .PHONY: $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=local-android-%-container-stop)
 
 $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=local-android-%-container-logs):
 	@echo "Viewing container logs for $(@:local-%-container-logs=%)"
-	@$(LOCAL_DOCKER_COMPOSE) logs $(@:local-%-container-logs=%)
+	@$(VEGITO_DOCKER_COMPOSE) logs $(@:local-%-container-logs=%)
 .PHONY: $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=local-android-%-container-logs)
 
 $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=local-android-%-container-logs-f):
 	@echo "Following container logs for $(@:local-%-container-logs-f=%)"
-	@$(LOCAL_DOCKER_COMPOSE) logs --follow $(@:local-%-container-logs-f=%)
+	@$(VEGITO_DOCKER_COMPOSE) logs --follow $(@:local-%-container-logs-f=%)
 .PHONY: $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=local-android-%-container-logs-f)
 
 $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=local-android-%-container-sh):
 	@echo "Opening container shell for $(@:local-%-container-sh=%)"
-	@$(LOCAL_DOCKER_COMPOSE) exec -it $(@:local-%-container-sh=%) bash
+	@$(VEGITO_DOCKER_COMPOSE) exec -it $(@:local-%-container-sh=%) bash
 .PHONY: $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=local-android-%-container-sh)
 
 $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=local-android-%-image-pull):
 	@echo Pulling the container image for $(@:local-%-image-pull=%)
-	@$(LOCAL_DOCKER_COMPOSE) pull $(@:local-%-image-pull=%)
+	@$(VEGITO_DOCKER_COMPOSE) pull $(@:local-%-image-pull=%)
 .PHONY: $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=local-android-%-image-pull)
 
 local-android-containers-up: $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=android-%)
@@ -111,7 +111,7 @@ local-android-docker-images-pull-parallel:
 
 $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=local-android-%-image-push):
 	@echo Pushing the image for $(@:local-%-image-push=%)
-	@$(LOCAL_DOCKER_COMPOSE) push $(@:local-%-image-push=%)
+	@$(VEGITO_DOCKER_COMPOSE) push $(@:local-%-image-push=%)
 .PHONY: $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=local-android-%-image-push)
 
 local-android-docker-images-push: $(LOCAL_ANDROID_DOCKER_COMPOSE_SERVICES:%=local-android-%-image-push)
@@ -124,7 +124,7 @@ local-android-docker-images-push-parallel:
 
 LOCAL_ANDROID_CONTAINER_NAME ?= android-studio
 
-LOCAL_ANDROID_CONTAINER_EXEC = $(LOCAL_DOCKER_COMPOSE) exec $(LOCAL_ANDROID_CONTAINER_NAME)
+LOCAL_ANDROID_CONTAINER_EXEC = $(VEGITO_DOCKER_COMPOSE) exec $(LOCAL_ANDROID_CONTAINER_NAME)
 
 local-android-app-sha1-fingerprint:
 	@echo "Android Emulator SHA1 fingerprint:" 
@@ -141,7 +141,7 @@ LOCAL_ANDROID_PACKAGE_NAME ?= $(INFRA_ENV).vegito.app.android
 LOCAL_ANDROID_RELEASE_KEYSTORE_ALIAS_NAME ?= vegito-local-release
 LOCAL_ANDROID_RELEASE_KEYSTORE_DNAME ?= CN=Vegito, OU=Dev, O=Vegito, L=Paris, S=IDF, C=FR
 
-LOCAL_ANDROID_RELEASE_KEYSTORE_PATH ?= $(LOCAL_ANDROID_DIR)/$(LOCAL_ANDROID_PACKAGE_NAME)-release-key.keystore
+LOCAL_ANDROID_RELEASE_KEYSTORE_PATH ?= $(VEGITO_ANDROID_DIR)/$(LOCAL_ANDROID_PACKAGE_NAME)-release-key.keystore
 LOCAL_ANDROID_RELEASE_KEYSTORE_BASE64_PATH = $(LOCAL_ANDROID_RELEASE_KEYSTORE_PATH).base64
 LOCAL_ANDROID_RELEASE_KEYSTORE_STORE_PASS_BASE64_PATH = $(LOCAL_ANDROID_RELEASE_KEYSTORE_PATH).storepass.base64
 
@@ -175,9 +175,9 @@ $(LOCAL_ANDROID_RELEASE_KEYSTORE_PATH):
 ################################################################################
 # ANDROID MOBILE IMAGE EXTRACTION
 ################################################################################
-LOCAL_ANDROID_MOBILE_DIR ?= $(LOCAL_ANDROID_DIR)
+LOCAL_ANDROID_MOBILE_DIR ?= $(VEGITO_ANDROID_DIR)
 LOCAL_ANDROID_MOBILE_IMAGE_APK_RELEASE_EXTRACT_PATH ?= ${LOCAL_ANDROID_MOBILE_DIR}/app-release-$(VERSION)-extract.apk
-LOCAL_ANDROID_MOBILE_IMAGE ?= ${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:application-mobile-${VERSION}
+LOCAL_ANDROID_MOBILE_IMAGE ?= ${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:application-mobile-${VERSION}
 
 local-android-mobile-image-tag-apk-extract:
 	@echo "Creating temp container from image $(LOCAL_ANDROID_MOBILE_IMAGE)"

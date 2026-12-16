@@ -18,7 +18,7 @@ trap check_success EXIT
 # 🚨 Register cleanup function to run on script exit
 trap check_success EXIT
 
-local_container_cache=${LOCAL_ANDROID_STUDIO_CONTAINER_CACHE:-${LOCAL_DIR:-${PWD}}/.containers/android-studio}
+local_container_cache=${LOCAL_ANDROID_STUDIO_CONTAINER_CACHE:-${VEGITO_ANDROID_DIR:-${PWD}}/.containers/android-studio}
 mkdir -p $local_container_cache
 
 # Android Studio config
@@ -28,7 +28,7 @@ rm -rf $ANDROID_STUDIO_CONFIG
 ln -sf ${local_container_cache}/Google $ANDROID_STUDIO_CONFIG
 
 
-local_container_cache=${LOCAL_ANDROID_STUDIO_CONTAINER_CACHE:-${LOCAL_DIR:-${PWD}}/.containers/android-studio}
+local_container_cache=${LOCAL_ANDROID_STUDIO_CONTAINER_CACHE:-${VEGITO_ANDROID_DIR:-${PWD}}/.containers/android-studio}
 mkdir -p $local_container_cache
 # Drop lock eventually remaining after previous container run exit
 rm -f ${ANDROID_STUDIO_CONFIG}/AndroidStudio2024.1/.lock

@@ -1,4 +1,4 @@
-variable "LOCAL_DIR" {
+variable "VEGITO_ANDROID_DIR" {
   default = "."
 }
 
@@ -16,36 +16,36 @@ variable "ENABLE_LOCAL_CACHE" {
   type = bool
 }
 
-variable "LOCAL_DOCKER_BUILDX_LOCAL_CACHE_DIR" {
-  default = "${LOCAL_DIR}/.containers/buildx-cache"
+variable "VEGITO_ANDROID_BUILDX_LOCAL_CACHE_DIR" {
+  default = "${VEGITO_ANDROID_DIR}/.containers/buildx-cache"
 }
 
-variable "LOCAL_DOCKER_PUBLIC_REGISTRY" {
+variable "VEGITO_DOCKER_PUBLIC_REGISTRY" {
   default = "registry-public.vegito.app"
 }
 
-variable "LOCAL_DOCKER_PUBLIC_REPOSITORY" {
-  default = "${LOCAL_DOCKER_PUBLIC_REGISTRY}/vegito-app"
-}
-
-variable "LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME" {
-  default = "${LOCAL_DOCKER_PUBLIC_REPOSITORY}/vegito-android"
-}
-
-variable "LOCAL_DOCKER_CACHE_REGISTRY" {
-  default = "registry-cache.vegito.app"
-}
-
-variable "LOCAL_DOCKER_CACHE_REPOSITORY" {
-  default = "${LOCAL_DOCKER_CACHE_REGISTRY}/vegito-app"
-}
-
-variable "LOCAL_DOCKER_CACHE_IMAGES_BASE_NAME" {
-  default = "${LOCAL_DOCKER_CACHE_REPOSITORY}/vegito-android"
+variable "VEGITO_DOCKER_PUBLIC_REPOSITORY" {
+  default = "${VEGITO_DOCKER_PUBLIC_REGISTRY}/vegito-app"
 }
 
 variable "VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME" {
-  default = "${LOCAL_DOCKER_PUBLIC_REPOSITORY}/vegito-docker"
+  default = "${VEGITO_DOCKER_PUBLIC_REPOSITORY}/vegito-android"
+}
+
+variable "VEGITO_DOCKER_CACHE_REGISTRY" {
+  default = "registry-cache.vegito.app"
+}
+
+variable "VEGITO_DOCKER_CACHE_REPOSITORY" {
+  default = "${VEGITO_DOCKER_CACHE_REGISTRY}/vegito-app"
+}
+
+variable "VEGITO_ANDROID_CACHE_IMAGES_BASE_NAME" {
+  default = "${VEGITO_DOCKER_CACHE_REPOSITORY}/vegito-android"
+}
+
+variable "VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME" {
+  default = "${VEGITO_DOCKER_PUBLIC_REPOSITORY}/vegito-docker"
 }
 
 variable "VEGITO_DOCKER_VERSION" {

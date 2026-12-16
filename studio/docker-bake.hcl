@@ -3,23 +3,23 @@ variable "LOCAL_ANDROID_STUDIO_DIR" {
 }
 
 variable "LOCAL_ANDROID_STUDIO_VERSION" {
-  default = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-studio-${VERSION}"
+  default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-studio-${VERSION}"
 }
 
 variable "LOCAL_ANDROID_STUDIO_IMAGE_LATEST" {
-  default = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-studio-latest"
+  default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-studio-latest"
 }
 
 variable "LOCAL_ANDROID_STUDIO_IMAGE_REGISTRY_CACHE" {
-  default = "${LOCAL_DOCKER_CACHE_IMAGES_BASE_NAME}/android-studio"
+  default = "${VEGITO_ANDROID_CACHE_IMAGES_BASE_NAME}/android-studio"
 }
 
 variable "LOCAL_ANDROID_STUDIO_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_VERSION" {
-  default = "${LOCAL_DOCKER_BUILDX_LOCAL_CACHE_DIR}/android-studio-version"
+  default = "${VEGITO_ANDROID_BUILDX_LOCAL_CACHE_DIR}/android-studio-version"
 }
 
 variable "LOCAL_ANDROID_STUDIO_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_LATEST" {
-  default = "${LOCAL_DOCKER_BUILDX_LOCAL_CACHE_DIR}/android-studio-latest"
+  default = "${VEGITO_ANDROID_BUILDX_LOCAL_CACHE_DIR}/android-studio-latest"
 }
 
 variable "LOCAL_ANDROID_STUDIO_IMAGE_DOCKER_BUILDX_CACHE_WRITE_VERSION" {

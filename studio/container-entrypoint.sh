@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-local_container_cache=${LOCAL_ANDROID_STUDIO_CONTAINER_CACHE:-${LOCAL_DIR:-${PWD}}/.containers/android-studio}
+local_container_cache=${LOCAL_ANDROID_STUDIO_CONTAINER_CACHE:-${VEGITO_ANDROID_DIR:-${PWD}}/.containers/android-studio}
 mkdir -p $local_container_cache
 
 android_release_keystore=${LOCAL_ANDROID_RELEASE_KEYSTORE_PATH:-~/.android/release.keystore}
@@ -10,7 +10,7 @@ if [ -f "$android_release_keystore" ] && [ ! -f ~/.android/release.keystore ]; t
     echo "[entrypoint] Linking existing local release keystore from $android_release_keystore to ~/.android/release.keystore"
     ln -sf "$android_release_keystore" ~/.android/release.keystore
 fi
-local_container_cache=${LOCAL_ANDROID_STUDIO_CONTAINER_CACHE:-${LOCAL_DIR:-${PWD}}/.containers/android-studio}
+local_container_cache=${LOCAL_ANDROID_STUDIO_CONTAINER_CACHE:-${VEGITO_ANDROID_DIR:-${PWD}}/.containers/android-studio}
 mkdir -p $local_container_cache
 
 

@@ -3,27 +3,27 @@
 # LOCAL ANDROID APPIUM
 # ###################################################################
 variable "LOCAL_ANDROID_APPIUM_IMAGE_VERSION" {
-  default = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-appium-${VERSION}"
+  default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-appium-${VERSION}"
 }
 
 variable "LOCAL_ANDROID_APPIUM_IMAGE_LATEST" {
-  default = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-appium-latest"
+  default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-appium-latest"
 }
 
 variable "LOCAL_ANDROID_APPIUM_IMAGE_REGISTRY_CACHE" {
-  default = "${LOCAL_DOCKER_CACHE_IMAGES_BASE_NAME}/android-appium"
+  default = "${VEGITO_ANDROID_CACHE_IMAGES_BASE_NAME}/android-appium"
 }
 
 variable "LOCAL_ANDROID_APPIUM_DIR" {
-  default = "${LOCAL_ANDROID_DIR}/appium"
+  default = "${VEGITO_ANDROID_DIR}/appium"
 }
 
 variable "LOCAL_ANDROID_APPIUM_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_VERSION" {
-  default = "${LOCAL_DOCKER_BUILDX_LOCAL_CACHE_DIR}/android-appium-version"
+  default = "${VEGITO_ANDROID_BUILDX_LOCAL_CACHE_DIR}/android-appium-version"
 }
 
 variable "LOCAL_ANDROID_APPIUM_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_LATEST" {
-  default = "${LOCAL_DOCKER_BUILDX_LOCAL_CACHE_DIR}/android-appium-latest"
+  default = "${VEGITO_ANDROID_BUILDX_LOCAL_CACHE_DIR}/android-appium-latest"
 }
 
 variable "LOCAL_ANDROID_APPIUM_IMAGE_DOCKER_BUILDX_CACHE_WRITE_VERSION" {
@@ -47,7 +47,7 @@ variable "LOCAL_ANDROID_APPIUM_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_READ_LATEST" {
 }
 
 variable "LOCAL_ANDROID_APPIUM_IMAGE_LATEST" {
-  default = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-appium-latest"
+  default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-appium-latest"
 }
 
 group "local-android-appium-ci" {
@@ -154,27 +154,27 @@ target "local-android-appium" {
 # LOCAL ANDROID APPIUM FLUTTER
 # ###################################################################
 variable "LOCAL_ANDROID_APPIUM_FLUTTER_REGISTRY_CACHE_IMAGE" {
-  default = "${LOCAL_DOCKER_CACHE_IMAGES_BASE_NAME}/android-appium-flutter"
+  default = "${VEGITO_ANDROID_CACHE_IMAGES_BASE_NAME}/android-appium-flutter"
 }
 
 variable "LOCAL_ANDROID_APPIUM_FLUTTER_IMAGE_REGISTRY_CACHE" {
-  default = "${LOCAL_DOCKER_CACHE_IMAGES_BASE_NAME}/android-appium-flutter"
+  default = "${VEGITO_ANDROID_CACHE_IMAGES_BASE_NAME}/android-appium-flutter"
 }
 
 variable "LOCAL_ANDROID_APPIUM_FLUTTER_VERSION" {
-  default = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-appium-flutter-${VERSION}"
+  default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-appium-flutter-${VERSION}"
 }
 
 variable "LOCAL_ANDROID_APPIUM_FLUTTER_IMAGE_LATEST" {
-  default = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-appium-flutter-latest"
+  default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-appium-flutter-latest"
 }
 
 variable "LOCAL_ANDROID_APPIUM_FLUTTER_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_VERSION" {
-  default = "${LOCAL_DOCKER_BUILDX_LOCAL_CACHE_DIR}/android-appium-flutter-version"
+  default = "${VEGITO_ANDROID_BUILDX_LOCAL_CACHE_DIR}/android-appium-flutter-version"
 }
 
 variable "LOCAL_ANDROID_APPIUM_FLUTTER_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_LATEST" {
-  default = "${LOCAL_DOCKER_BUILDX_LOCAL_CACHE_DIR}/android-appium-flutter-latest"
+  default = "${VEGITO_ANDROID_BUILDX_LOCAL_CACHE_DIR}/android-appium-flutter-latest"
 }
 
 variable "LOCAL_ANDROID_APPIUM_FLUTTER_IMAGE_DOCKER_BUILDX_CACHE_WRITE_VERSION" {

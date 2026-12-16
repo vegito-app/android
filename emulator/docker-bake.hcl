@@ -3,23 +3,23 @@
 # LOCAL ANDROID EMULATOR
 # ###################################################################
 variable "LOCAL_ANDROID_EMULATOR_VERSION" {
-  default = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-${VERSION}"
+  default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-${VERSION}"
 }
 
 variable "LOCAL_ANDROID_EMULATOR_IMAGE_REGISTRY_CACHE" {
-  default = "${LOCAL_DOCKER_CACHE_IMAGES_BASE_NAME}/local-android-emulator"
+  default = "${VEGITO_ANDROID_CACHE_IMAGES_BASE_NAME}/local-android-emulator"
 }
 
 variable "LOCAL_ANDROID_EMULATOR_DIR" {
-  default = "${LOCAL_ANDROID_DIR}/emulator"
+  default = "${VEGITO_ANDROID_DIR}/emulator"
 }
 
 variable "LOCAL_ANDROID_EMULATOR_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_VERSION" {
-  default = "${LOCAL_DOCKER_BUILDX_LOCAL_CACHE_DIR}/android-emulator-version"
+  default = "${VEGITO_ANDROID_BUILDX_LOCAL_CACHE_DIR}/android-emulator-version"
 }
 
 variable "LOCAL_ANDROID_EMULATOR_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_LATEST" {
-  default = "${LOCAL_DOCKER_BUILDX_LOCAL_CACHE_DIR}/android-emulator-latest"
+  default = "${VEGITO_ANDROID_BUILDX_LOCAL_CACHE_DIR}/android-emulator-latest"
 }
 
 variable "LOCAL_ANDROID_EMULATOR_IMAGE_DOCKER_BUILDX_CACHE_WRITE_VERSION" {
@@ -43,11 +43,11 @@ variable "LOCAL_ANDROID_EMULATOR_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_READ_LATEST" {
 }
 
 variable "LOCAL_ANDROID_EMULATOR_IMAGE_LATEST" {
-  default = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-latest"
+  default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-latest"
 }
 
 variable "LOCAL_ANDROID_EMULATOR_IMAGE_VERSION" {
-  default = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-${VERSION}"
+  default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-${VERSION}"
 }
 
 group "local-android-emulator-ci" {
@@ -155,23 +155,23 @@ target "local-android-emulator" {
 # LOCAL ANDROID EMULATOR FLUTTER
 # ###################################################################
 variable "LOCAL_ANDROID_EMULATOR_FLUTTER_IMAGE_REGISTRY_CACHE" {
-  default = "${LOCAL_DOCKER_CACHE_IMAGES_BASE_NAME}/android-emulator-flutter"
+  default = "${VEGITO_ANDROID_CACHE_IMAGES_BASE_NAME}/android-emulator-flutter"
 }
 
 variable "LOCAL_ANDROID_EMULATOR_FLUTTER_IMAGE_VERSION" {
-  default = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-flutter-${VERSION}"
+  default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-flutter-${VERSION}"
 }
 
 variable "LOCAL_ANDROID_EMULATOR_FLUTTER_IMAGE_LATEST" {
-  default = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-flutter-latest"
+  default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-flutter-latest"
 }
 
 variable "LOCAL_ANDROID_EMULATOR_FLUTTER_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_VERSION" {
-  default = "${LOCAL_DOCKER_BUILDX_LOCAL_CACHE_DIR}/android-flutter-version"
+  default = "${VEGITO_ANDROID_BUILDX_LOCAL_CACHE_DIR}/android-flutter-version"
 }
 
 variable "LOCAL_ANDROID_EMULATOR_FLUTTER_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_LATEST" {
-  default = "${LOCAL_DOCKER_BUILDX_LOCAL_CACHE_DIR}/android-flutter-latest"
+  default = "${VEGITO_ANDROID_BUILDX_LOCAL_CACHE_DIR}/android-flutter-latest"
 }
 
 variable "LOCAL_ANDROID_EMULATOR_FLUTTER_IMAGE_DOCKER_BUILDX_CACHE_WRITE_VERSION" {

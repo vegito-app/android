@@ -1,12 +1,8 @@
 variable "LOCAL_ANDROID_APK_RUNNER_EMULATOR_IMAGE" {
-  default = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-${VERSION}"
+  default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-${VERSION}"
 }
 variable "LOCAL_ANDROID_APK_RUNNER_EMULATOR_IMAGE_LATEST" {
-  default = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-latest"
-}
-
-variable "LOCAL_ANDROID_DIR" {
-  default = "${LOCAL_DIR}/android"
+  default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-latest"
 }
 
 group "local-android-runners" {
