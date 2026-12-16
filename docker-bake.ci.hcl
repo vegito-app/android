@@ -56,6 +56,10 @@ variable "VEGITO_DOCKER_DEBIAN_FLUTTER_DESKTOP_X_CONTEXT" {
   default = "docker-image://${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:trixie-debian-flutter-desktop-x-${VEGITO_DOCKER_VERSION}"
 }
 
+variable "VEGITO_DOCKER_DEBIAN_DESKTOP_X_CONTEXT" {
+  default = "docker-image://${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:trixie-debian-desktop-x-${VEGITO_DOCKER_VERSION}"
+}
+
 variable "platforms" {
   default = ["linux/amd64", "linux/arm64"]
 }

@@ -50,10 +50,6 @@ variable "LOCAL_ANDROID_EMULATOR_IMAGE_VERSION" {
   default = "${LOCAL_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-${VERSION}"
 }
 
-variable "LOCAL_ANDROID_EMULATOR_BUILDER_CONTEXT" {
-  default = "docker-image://${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:trixie-debian-desktop-x-latest"
-}
-
 group "local-android-emulator-ci" {
   description = "Build and push Android Emmulator images"
   targets = [
@@ -69,7 +65,7 @@ target "local-android-emulator-base" {
 target "local-android-emulator-version-ci" {
   inherits = ["local-android-emulator-base"]
   contexts = {
-    debian = LOCAL_ANDROID_EMULATOR_BUILDER_CONTEXT
+    debian = VEGITO_DOCKER_DEBIAN_DESKTOP_X_CONTEXT
   }
   tags = [
     LOCAL_ANDROID_EMULATOR_IMAGE_VERSION,
@@ -82,7 +78,7 @@ target "local-android-emulator-version-ci" {
       LOCAL_ANDROID_EMULATOR_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_READ_VERSION
     ] : [],
     [
-      LOCAL_ANDROID_EMULATOR_BUILDER_CONTEXT
+      VEGITO_DOCKER_DEBIAN_DESKTOP_X_CONTEXT
     ]
   )
   cache-to = concat(
@@ -96,7 +92,7 @@ target "local-android-emulator-version-ci" {
 target "local-android-emulator-latest-ci" {
   inherits = ["local-android-emulator-base"]
   contexts = {
-    debian = LOCAL_ANDROID_EMULATOR_BUILDER_CONTEXT
+    debian = VEGITO_DOCKER_DEBIAN_DESKTOP_X_CONTEXT
   }
   tags = [
     LOCAL_ANDROID_EMULATOR_IMAGE_LATEST,
@@ -110,7 +106,7 @@ target "local-android-emulator-latest-ci" {
     ] : [],
     [
       LOCAL_ANDROID_EMULATOR_IMAGE_LATEST,
-      LOCAL_ANDROID_EMULATOR_BUILDER_CONTEXT
+      VEGITO_DOCKER_DEBIAN_DESKTOP_X_CONTEXT
     ]
   )
   cache-to = concat(
@@ -130,7 +126,7 @@ target "local-android-emulator-latest-ci" {
 target "local-android-emulator" {
   inherits = ["local-android-emulator-base"]
   contexts = {
-    debian = LOCAL_ANDROID_EMULATOR_BUILDER_CONTEXT
+    debian = VEGITO_DOCKER_DEBIAN_DESKTOP_X_CONTEXT
   }
   tags = [
     LOCAL_ANDROID_EMULATOR_IMAGE_LATEST,
@@ -145,7 +141,7 @@ target "local-android-emulator" {
     ] : [],
     [
       LOCAL_ANDROID_EMULATOR_IMAGE_LATEST,
-      LOCAL_ANDROID_EMULATOR_BUILDER_CONTEXT
+      VEGITO_DOCKER_DEBIAN_DESKTOP_X_CONTEXT
     ]
   )
   cache-to = concat(
