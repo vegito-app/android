@@ -27,22 +27,22 @@ variable "LOCAL_ANDROID_APPIUM_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_LATEST" {
 }
 
 variable "LOCAL_ANDROID_APPIUM_IMAGE_DOCKER_BUILDX_CACHE_WRITE_VERSION" {
-  description = "local write cache for local-android-appium version image build"
+  description = "local write cache for vegito-android-appium version image build"
   default     = "type=local,mode=max,dest=${LOCAL_ANDROID_APPIUM_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_VERSION}"
 }
 
 variable "LOCAL_ANDROID_APPIUM_IMAGE_DOCKER_BUILDX_CACHE_WRITE_LATEST" {
-  description = "local write cache for local-android-appium latest image build"
+  description = "local write cache for vegito-android-appium latest image build"
   default     = "type=local,mode=max,dest=${LOCAL_ANDROID_APPIUM_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_LATEST}"
 }
 
 variable "LOCAL_ANDROID_APPIUM_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_READ_VERSION" {
-  description = "local read cache for local-android-appium version image build (cannot be used before first write)"
+  description = "local read cache for vegito-android-appium version image build (cannot be used before first write)"
   default     = "type=local,src=${LOCAL_ANDROID_APPIUM_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_VERSION}"
 }
 
 variable "LOCAL_ANDROID_APPIUM_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_READ_LATEST" {
-  description = "local read cache for local-android-appium latest image build (cannot be used before first write)"
+  description = "local read cache for vegito-android-appium latest image build (cannot be used before first write)"
   default     = "type=local,src=${LOCAL_ANDROID_APPIUM_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_LATEST}"
 }
 
@@ -50,16 +50,16 @@ variable "LOCAL_ANDROID_APPIUM_IMAGE_LATEST" {
   default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-appium-latest"
 }
 
-group "local-android-appium-ci" {
+group "vegito-android-appium-ci" {
   targets = [
-    "local-android-appium-version-ci",
-    "local-android-appium-latest-ci"
+    "vegito-android-appium-version-ci",
+    "vegito-android-appium-latest-ci"
   ]
 }
 
-target "local-android-appium-version-ci" {
+target "vegito-android-appium-version-ci" {
   contexts = {
-    android_emulator = "target:local-android-emulator-latest-ci"
+    android_emulator = "target:vegito-android-emulator-latest-ci"
   }
   context = LOCAL_ANDROID_APPIUM_DIR
   tags = [
@@ -86,9 +86,9 @@ target "local-android-appium-version-ci" {
   platforms = platforms
 }
 
-target "local-android-appium-latest-ci" {
+target "vegito-android-appium-latest-ci" {
   contexts = {
-    android_emulator = "target:local-android-emulator-latest-ci"
+    android_emulator = "target:vegito-android-emulator-latest-ci"
   }
   context = LOCAL_ANDROID_APPIUM_DIR
   tags = [
@@ -121,9 +121,9 @@ target "local-android-appium-latest-ci" {
   platforms = platforms
 }
 
-target "local-android-appium" {
+target "vegito-android-appium" {
   contexts = {
-    android_emulator = "target:local-android-emulator"
+    android_emulator = "target:vegito-android-emulator"
   }
   context = LOCAL_ANDROID_APPIUM_DIR
   tags = [
@@ -197,10 +197,10 @@ variable "LOCAL_ANDROID_APPIUM_FLUTTER_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_READ_LATE
   default     = "type=local,src=${LOCAL_ANDROID_APPIUM_FLUTTER_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_LATEST}"
 }
 
-target "local-android-appium-flutter-latest-ci" {
-  inherits = ["local-android-appium-latest-ci"]
+target "vegito-android-appium-flutter-latest-ci" {
+  inherits = ["vegito-android-appium-latest-ci"]
   contexts = {
-    android_emulator = "target:local-android-emulator-flutter-latest-ci"
+    android_emulator = "target:vegito-android-emulator-flutter-latest-ci"
   }
   tags = [
     LOCAL_ANDROID_APPIUM_FLUTTER_IMAGE_LATEST,
@@ -229,10 +229,10 @@ target "local-android-appium-flutter-latest-ci" {
   )
 }
 
-target "local-android-appium-flutter-version-ci" {
-  inherits = ["local-android-appium-version-ci"]
+target "vegito-android-appium-flutter-version-ci" {
+  inherits = ["vegito-android-appium-version-ci"]
   contexts = {
-    android_emulator = "target:local-android-emulator-flutter-version-ci"
+    android_emulator = "target:vegito-android-emulator-flutter-version-ci"
   }
   tags = [
     LOCAL_ANDROID_APPIUM_FLUTTER_VERSION,
@@ -255,10 +255,10 @@ target "local-android-appium-flutter-version-ci" {
   )
 }
 
-target "local-android-appium-flutter" {
-  inherits = ["local-android-appium"]
+target "vegito-android-appium-flutter" {
+  inherits = ["vegito-android-appium"]
   contexts = {
-    android_emulator = "target:local-android-emulator-flutter"
+    android_emulator = "target:vegito-android-emulator-flutter"
   }
   tags = [
     LOCAL_ANDROID_APPIUM_FLUTTER_IMAGE_LATEST,

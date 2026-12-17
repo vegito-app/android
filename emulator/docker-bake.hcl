@@ -7,7 +7,7 @@ variable "LOCAL_ANDROID_EMULATOR_VERSION" {
 }
 
 variable "LOCAL_ANDROID_EMULATOR_IMAGE_REGISTRY_CACHE" {
-  default = "${VEGITO_ANDROID_CACHE_IMAGES_BASE_NAME}/local-android-emulator"
+  default = "${VEGITO_ANDROID_CACHE_IMAGES_BASE_NAME}/vegito-android-emulator"
 }
 
 variable "LOCAL_ANDROID_EMULATOR_DIR" {
@@ -23,22 +23,22 @@ variable "LOCAL_ANDROID_EMULATOR_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_LATEST" {
 }
 
 variable "LOCAL_ANDROID_EMULATOR_IMAGE_DOCKER_BUILDX_CACHE_WRITE_VERSION" {
-  description = "local write cache for local-android-emulator version image build"
+  description = "local write cache for vegito-android-emulator version image build"
   default     = "type=local,mode=max,dest=${LOCAL_ANDROID_EMULATOR_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_VERSION}"
 }
 
 variable "LOCAL_ANDROID_EMULATOR_IMAGE_DOCKER_BUILDX_CACHE_WRITE_LATEST" {
-  description = "local write cache for local-android-emulator latest image build"
+  description = "local write cache for vegito-android-emulator latest image build"
   default     = "type=local,mode=max,dest=${LOCAL_ANDROID_EMULATOR_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_LATEST}"
 }
 
 variable "LOCAL_ANDROID_EMULATOR_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_READ_VERSION" {
-  description = "local read cache for local-android-emulator version image build (cannot be used before first write)"
+  description = "local read cache for vegito-android-emulator version image build (cannot be used before first write)"
   default     = "type=local,src=${LOCAL_ANDROID_EMULATOR_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_VERSION}"
 }
 
 variable "LOCAL_ANDROID_EMULATOR_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_READ_LATEST" {
-  description = "local read cache for local-android-emulator latest image build (cannot be used before first write)"
+  description = "local read cache for vegito-android-emulator latest image build (cannot be used before first write)"
   default     = "type=local,src=${LOCAL_ANDROID_EMULATOR_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_LATEST}"
 }
 
@@ -50,20 +50,20 @@ variable "LOCAL_ANDROID_EMULATOR_IMAGE_VERSION" {
   default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-${VERSION}"
 }
 
-group "local-android-emulator-ci" {
+group "vegito-android-emulator-ci" {
   description = "Build and push Android Emmulator images"
   targets = [
-    "local-android-emulator-version-ci",
-    "local-android-emulator-latest-ci",
+    "vegito-android-emulator-version-ci",
+    "vegito-android-emulator-latest-ci",
   ]
 }
 
-target "local-android-emulator-base" {
+target "vegito-android-emulator-base" {
   context = LOCAL_ANDROID_EMULATOR_DIR
 }
 
-target "local-android-emulator-version-ci" {
-  inherits = ["local-android-emulator-base"]
+target "vegito-android-emulator-version-ci" {
+  inherits = ["vegito-android-emulator-base"]
   contexts = {
     debian = VEGITO_DOCKER_DEBIAN_DESKTOP_X_CONTEXT
   }
@@ -89,8 +89,8 @@ target "local-android-emulator-version-ci" {
   platforms = platforms
 }
 
-target "local-android-emulator-latest-ci" {
-  inherits = ["local-android-emulator-base"]
+target "vegito-android-emulator-latest-ci" {
+  inherits = ["vegito-android-emulator-base"]
   contexts = {
     debian = VEGITO_DOCKER_DEBIAN_DESKTOP_X_CONTEXT
   }
@@ -123,8 +123,8 @@ target "local-android-emulator-latest-ci" {
   platforms = platforms
 }
 
-target "local-android-emulator" {
-  inherits = ["local-android-emulator-base"]
+target "vegito-android-emulator" {
+  inherits = ["vegito-android-emulator-base"]
   contexts = {
     debian = VEGITO_DOCKER_DEBIAN_DESKTOP_X_CONTEXT
   }
@@ -194,8 +194,8 @@ variable "LOCAL_ANDROID_EMULATOR_FLUTTER_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_READ_LA
   default     = "type=local,src=${LOCAL_ANDROID_EMULATOR_FLUTTER_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_LATEST}"
 }
 
-target "local-android-emulator-flutter-latest-ci" {
-  inherits = ["local-android-emulator-base"]
+target "vegito-android-emulator-flutter-latest-ci" {
+  inherits = ["vegito-android-emulator-base"]
   contexts = {
     debian = VEGITO_DOCKER_DEBIAN_FLUTTER_DESKTOP_X_CONTEXT
   }
@@ -227,8 +227,8 @@ target "local-android-emulator-flutter-latest-ci" {
   platforms = platforms
 }
 
-target "local-android-emulator-flutter-version-ci" {
-  inherits = ["local-android-emulator-base"]
+target "vegito-android-emulator-flutter-version-ci" {
+  inherits = ["vegito-android-emulator-base"]
   contexts = {
     debian = VEGITO_DOCKER_DEBIAN_FLUTTER_DESKTOP_X_CONTEXT
   }
@@ -254,8 +254,8 @@ target "local-android-emulator-flutter-version-ci" {
   platforms = platforms
 }
 
-target "local-android-emulator-flutter" {
-  inherits = ["local-android-emulator-base"]
+target "vegito-android-emulator-flutter" {
+  inherits = ["vegito-android-emulator-base"]
   contexts = {
     debian = VEGITO_DOCKER_DEBIAN_FLUTTER_DESKTOP_X_CONTEXT
   }

@@ -7,7 +7,6 @@ VEGITO_ANDROID_DIR ?= $(CURDIR)
 VEGITO_ANDROID_PUBLIC_IMAGES_BASE_NAME ?= $(VEGITO_DOCKER_PUBLIC_REPOSITORY)/vegito-android
 VEGITO_ANDROID_CACHE_IMAGES_BASE_NAME ?= $(VEGITO_DOCKER_CACHE_REPOSITORY)/vegito-android
 VEGITO_ANDROID_BUILDX_LOCAL_CACHE_DIR ?= $(VEGITO_ANDROID_DIR)/.containers/buildx-cache
-VEGITO_ANDROID_DOCKER_BAKE_GROUPS ?= runners builders
 
 export VERSION  VEGITO_ANDROID_DIR
 export VEGITO_DOCKER_PUBLIC_REPOSITORY VEGITO_DOCKER_CACHE_REPOSITORY
@@ -37,19 +36,7 @@ docker-login:
 include $(VEGITO_ANDROID_DIR)/android.mk
 
 .PHONY: images-ci
-images-ci: local-android-docker-images-ci
-
-VEGITO_DOCKER_BAKE_RELEASE_MD ?= docker-bake-release-md
-VEGITO_DOCKER_BAKE_GRAPHS_DIR ?= docker-graphs
-VEGITO_ANDROID_BAKE_GROUPS ?= local-android-runners local-android-builders
+images-ci: vegito-android-docker-images-ci
 
 .PHONY: docker-tags-md-ci
-docker-tags-md-ci:
-	@set -eu; \
-	tmpdir=$$(mktemp -d); trap 'rm -rf -- "$$tmpdir"' EXIT; \
-	echo "### 🐳 Docker Release Image Tags (excluding latest):"; echo ""; \
-	for group in $(VEGITO_ANDROID_BAKE_GROUPS); do \
-	  $(VEGITO_DOCKER_BUILDX_BAKE) --print "$$group-ci" > "$$tmpdir/plan.json"; \
-	  jq -e -f docker-release-graph.jq "$$tmpdir/plan.json" > "$$tmpdir/docs.json"; \
-	  VERSION="$(VERSION)" $(VEGITO_DOCKER_BAKE_RELEASE_MD) "$$group" "$$tmpdir/docs.json" "$(VEGITO_DOCKER_BAKE_GRAPHS_DIR)"; \
-	done
+docker-tags-md-ci: vegito-android-docker-buildx-tags-list-ci-md

@@ -5,46 +5,46 @@ variable "LOCAL_ANDROID_APK_RUNNER_EMULATOR_IMAGE_LATEST" {
   default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-latest"
 }
 
-group "local-android-runners" {
+group "vegito-android-runners" {
   description = "Build and push Android Studio images"
   targets = [
-    "local-android-emulator",
-    "local-android-appium",
+    "vegito-android-emulator",
+    "vegito-android-appium",
   ]
 }
 
-group "local-android-runners-ci" {
+group "vegito-android-runners-ci" {
   description = "Build and push Android Studio images"
   targets = [
-    "local-android-emulator-ci",
-    "local-android-appium-ci",
+    "vegito-android-emulator-ci",
+    "vegito-android-appium-ci",
   ]
 }
 
-group "local-android-builders" {
+group "vegito-android-builders" {
   description = "Build and push Android Studio images"
   targets = [
-    "local-android-studio",
+    "vegito-android-studio",
   ]
 }
 
-group "local-android-builders-ci" {
+group "vegito-android-builders-ci" {
   description = "Build and push Android Studio images"
   targets = [
-    "local-android-studio-ci",
+    "vegito-android-studio-ci",
   ]
 }
 
-group "local-android" {
+group "vegito-android" {
   targets = [
-    "local-android-builders",
-    "local-android-runners",
+    "vegito-android-builders",
+    "vegito-android-runners",
   ]
 }
 
-group "local-android-ci" {
+group "vegito-android-ci" {
   targets = [
-    "local-android-builders-ci",
-    "local-android-runners-ci",
+    "vegito-android-builders-ci",
+    "vegito-android-runners-ci",
   ]
 }

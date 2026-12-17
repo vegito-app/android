@@ -23,22 +23,22 @@ variable "LOCAL_ANDROID_STUDIO_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_LATEST" {
 }
 
 variable "LOCAL_ANDROID_STUDIO_IMAGE_DOCKER_BUILDX_CACHE_WRITE_VERSION" {
-  description = "local write cache for local-android-studio image build version"
+  description = "local write cache for vegito-android-studio image build version"
   default     = "type=local,mode=max,dest=${LOCAL_ANDROID_STUDIO_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_VERSION}"
 }
 
 variable "LOCAL_ANDROID_STUDIO_IMAGE_DOCKER_BUILDX_CACHE_WRITE_LATEST" {
-  description = "local write cache for local-android-studio image build latest"
+  description = "local write cache for vegito-android-studio image build latest"
   default     = "type=local,mode=max,dest=${LOCAL_ANDROID_STUDIO_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_LATEST}"
 }
 
 variable "LOCAL_ANDROID_STUDIO_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_READ_VERSION" {
-  description = "local read cache for local-android-studio image build version (cannot be used before first write)"
+  description = "local read cache for vegito-android-studio image build version (cannot be used before first write)"
   default     = "type=local,src=${LOCAL_ANDROID_STUDIO_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_VERSION}"
 }
 
 variable "LOCAL_ANDROID_STUDIO_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_READ_LATEST" {
-  description = "local read cache for local-android-studio image build latest (cannot be used before first write)"
+  description = "local read cache for vegito-android-studio image build latest (cannot be used before first write)"
   default     = "type=local,src=${LOCAL_ANDROID_STUDIO_IMAGE_DOCKER_BUILDX_LOCAL_CACHE_LATEST}"
 }
 
@@ -51,22 +51,22 @@ variable "ANDROID_NDK_VERSION" {
   default = "27.0.12077973"
 }
 
-group "local-android-studio-ci" {
+group "vegito-android-studio-ci" {
   description = "Build and push Android Studio images"
   targets = [
-    "local-android-studio-version-ci",
-    "local-android-studio-latest-ci",
+    "vegito-android-studio-version-ci",
+    "vegito-android-studio-latest-ci",
   ]
 }
 
-target "local-android-studio-version-ci" {
+target "vegito-android-studio-version-ci" {
   args = {
     android_ndk_version    = ANDROID_NDK_VERSION
     android_studio_version = ANDROID_STUDIO_VERSION
   }
   context = LOCAL_ANDROID_STUDIO_DIR
   contexts = {
-    android = "target:local-android-appium-flutter-version-ci"
+    android = "target:vegito-android-appium-flutter-version-ci"
   }
   tags = [
     LOCAL_ANDROID_STUDIO_VERSION,
@@ -91,14 +91,14 @@ target "local-android-studio-version-ci" {
   platforms = platforms
 }
 
-target "local-android-studio-latest-ci" {
+target "vegito-android-studio-latest-ci" {
   args = {
     android_ndk_version    = ANDROID_NDK_VERSION
     android_studio_version = ANDROID_STUDIO_VERSION
   }
   context = LOCAL_ANDROID_STUDIO_DIR
   contexts = {
-    android = "target:local-android-appium-flutter-latest-ci"
+    android = "target:vegito-android-appium-flutter-latest-ci"
   }
   tags = [
     LOCAL_ANDROID_STUDIO_IMAGE_LATEST,
@@ -128,14 +128,14 @@ target "local-android-studio-latest-ci" {
   platforms = platforms
 }
 
-target "local-android-studio" {
+target "vegito-android-studio" {
   args = {
     android_ndk_version    = ANDROID_NDK_VERSION
     android_studio_version = ANDROID_STUDIO_VERSION
   }
   context = LOCAL_ANDROID_STUDIO_DIR
   contexts = {
-    android = "target:local-android-appium-flutter"
+    android = "target:vegito-android-appium-flutter"
   }
   tags = [
     LOCAL_ANDROID_STUDIO_IMAGE_LATEST,

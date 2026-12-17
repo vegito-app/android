@@ -33,7 +33,7 @@ jobs:
         dev: vegito-app-dev-github-actions-ci-artifacts
       environment: dev
       has_mobile: false
-      images_release_groups: local-android
+      images_release_groups: vegito-android
       use_registry_cache: ${{ vars.USE_REGISTRY_CACHE == 'true' }}
       version: ${{ needs.version-changelog.outputs.version }}
     secrets: inherit
