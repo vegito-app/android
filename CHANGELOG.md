@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+
+### [0.0.1](https://github.com/vegito-app/android/compare/v0.0.0...v0.0.1) (2026-12-17)
+
+
+### Features
+
+* **emulator:** ajouter le contexte VEGITO_DOCKER_DEBIAN_DESKTOP_X pour les cibles de l'émulateur Android ([e2f7fa3](https://github.com/vegito-app/android/commit/e2f7fa3ac130cf443ae93779fe66318afaca2011))
+* **workflows:** ajouter des workflows pour la publication Android et la gestion des versions ([5d09ca1](https://github.com/vegito-app/android/commit/5d09ca13ed7d9ea60ff447215be2b42b2964f7cf))
+
+
+### Bug Fixes
+
+* **docker:** corriger la définition de l'utilisateur non root et mettre à jour les chemins dans les Dockerfiles ([5520c19](https://github.com/vegito-app/android/commit/5520c19d23db8cd2384d8a6f3ffc5c1ed0417f0b))
+* **studio:** corriger la définition de la variable LOCAL_ANDROID_STUDIO_DIR pour l'exporter correctement ([81262aa](https://github.com/vegito-app/android/commit/81262aa608e18bbb69af448d73abf581ca0e21c0))
