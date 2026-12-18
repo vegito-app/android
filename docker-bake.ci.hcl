@@ -28,10 +28,6 @@ variable "VEGITO_DOCKER_PUBLIC_REPOSITORY" {
   default = "${VEGITO_DOCKER_PUBLIC_REGISTRY}/vegito-app"
 }
 
-variable "VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME" {
-  default = "${VEGITO_DOCKER_PUBLIC_REPOSITORY}/vegito-android"
-}
-
 variable "VEGITO_DOCKER_CACHE_REGISTRY" {
   default = "registry-cache.vegito.app"
 }

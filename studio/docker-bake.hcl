@@ -1,13 +1,13 @@
 variable "LOCAL_ANDROID_STUDIO_DIR" {
-  default = "android/studio"
+  default = "${VEGITO_ANDROID_DIR}/studio"
 }
 
 variable "LOCAL_ANDROID_STUDIO_VERSION" {
-  default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-studio-${VERSION}"
+  default = "${VEGITO_ANDROID_PUBLIC_IMAGES_BASE_NAME}:${VEGITO_ANDROID_TAG_PREFIX}studio-${VERSION}"
 }
 
 variable "LOCAL_ANDROID_STUDIO_IMAGE_LATEST" {
-  default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-studio-latest"
+  default = "${VEGITO_ANDROID_PUBLIC_IMAGES_BASE_NAME}:${VEGITO_ANDROID_TAG_PREFIX}studio-latest"
 }
 
 variable "LOCAL_ANDROID_STUDIO_IMAGE_REGISTRY_CACHE" {

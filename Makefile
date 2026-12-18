@@ -11,7 +11,8 @@ VEGITO_ANDROID_BUILDX_LOCAL_CACHE_DIR ?= $(VEGITO_ANDROID_DIR)/.containers/build
 export VERSION  VEGITO_ANDROID_DIR
 export VEGITO_DOCKER_PUBLIC_REPOSITORY VEGITO_DOCKER_CACHE_REPOSITORY
 export VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME VEGITO_ANDROID_CACHE_IMAGES_BASE_NAME
-export VEGITO_ANDROID_BUILDX_LOCAL_CACHE_DIR VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME
+export VEGITO_ANDROID_BUILDX_LOCAL_CACHE_DIR VEGITO_ANDROID_PUBLIC_IMAGES_BASE_NAME
+export VEGITO_ANDROID_TAG_PREFIX ?=
 export USE_REGISTRY_CACHE ?= false
 export ENABLE_LOCAL_CACHE ?= false
 
@@ -25,8 +26,8 @@ export VEGITO_DOCKER_BUILDX_BAKE
 
 .PHONY: vegito-docker-buildx-setup docker-buildx-setup
 vegito-docker-buildx-setup:
-	@builder="${VEGITO_DOCKER_BUILDX_NAME:-vegito-project-builder}"; \
-	docker buildx inspect "$$builder" >/dev/null 2>&1 || { echo "Buildx builder '$$builder' is unavailable" >&2; exit 1; }
+	@docker-buildx-setup
+
 docker-buildx-setup: vegito-docker-buildx-setup
 
 .PHONY: docker-login
@@ -36,7 +37,9 @@ docker-login:
 include $(VEGITO_ANDROID_DIR)/android.mk
 
 .PHONY: images-ci
-images-ci: vegito-android-docker-images-ci
+images-ci: vegito-docker-buildx-setup
+	@$(VEGITO_DOCKER_BUILDX_BAKE) --print vegito-android-ci
+	@$(VEGITO_DOCKER_BUILDX_BAKE) --push vegito-android-ci
 
 .PHONY: docker-tags-md-ci
-docker-tags-md-ci: vegito-android-docker-buildx-tags-list-ci-md
+docker-tags-md-ci: vegito-docker-buildx-tags-list-ci-md
