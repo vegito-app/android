@@ -1,6 +1,6 @@
 export VEGITO_ANDROID_DIR ?= $(CURDIR)
 
-LOCAL_ANDROID_APK_RUNNER_EMULATOR_IMAGE ?= ${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-$(VERSION)
+LOCAL_ANDROID_APK_RUNNER_EMULATOR_IMAGE ?= ${VEGITO_ANDROID_PUBLIC_IMAGES_BASE_NAME}:${VEGITO_ANDROID_TAG_PREFIX}emulator-$(VERSION)
 
 -include $(VEGITO_ANDROID_DIR)/appium/appium.mk
 -include $(VEGITO_ANDROID_DIR)/emulator/emulator.mk
@@ -31,8 +31,9 @@ $(VEGITO_ANDROID_DOCKER_BUILDX_BAKE_GROUPS:%=vegito-android-%-group-ci): vegito-
 	@$(VEGITO_DOCKER_BUILDX_BAKE) --push $(@:%-group-ci=%-ci)
 .PHONY: $(VEGITO_ANDROID_DOCKER_BUILDX_BAKE_GROUPS:%=vegito-android-%-group-ci)
 
-VEGITO_ANDROID_DOCKER_BAKE_RELEASE_MD    ?= docker-bake-release-md
-VEGITO_ANDROID_DOCKER_BAKE_GRAPHS_DIR    ?= docker-graphs
+VEGITO_DOCKER_BUILDX_BAKE_TARGETS_BUILD_GROUPS ?= vegito-android
+VEGITO_DOCKER_BAKE_RELEASE_MD ?= docker-bake-release-md
+VEGITO_DOCKER_BAKE_GRAPHS_DIR ?= docker-graphs
 
 vegito-docker-buildx-tags-list-ci-md:
 	@echo "### 🐳 Docker Release Image Tags (excluding latest):"
