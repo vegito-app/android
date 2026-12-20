@@ -19,7 +19,9 @@ docker-buildx-setup: vegito-docker-buildx-setup
 
 docker-login:
 	@if command -v docker-registry-login >/dev/null 2>&1; then docker-registry-login; else echo "ℹ️ Docker registry credentials are expected from the runner"; fi
-.PHONY: docker-login
+
+include android.mk
+include docker.mk
 
 .PHONY: images-ci
 images-ci: vegito-docker-images-ci
