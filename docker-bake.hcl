@@ -5,6 +5,20 @@ variable "LOCAL_ANDROID_APK_RUNNER_EMULATOR_IMAGE_LATEST" {
   default = "${VEGITO_DOCKER_PUBLIC_IMAGES_BASE_NAME}:android-emulator-latest"
 }
 
+group "vegito-release-ci" {
+  targets = [
+    "vegito-android-runners-ci",
+    "vegito-android-builders-ci",
+  ]
+}
+
+group "vegito-release" {
+  targets = [
+    "vegito-android-runners",
+    "vegito-android-builders",
+  ]
+}
+
 group "vegito-android-runners" {
   description = "Build and push Android Studio images"
   targets = [
