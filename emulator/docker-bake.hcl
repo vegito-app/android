@@ -106,7 +106,6 @@ target "vegito-android-emulator-latest-ci" {
     ] : [],
     [
       LOCAL_ANDROID_EMULATOR_IMAGE_LATEST,
-      VEGITO_DOCKER_DEBIAN_DESKTOP_X_CONTEXT
     ]
   )
   cache-to = concat(
@@ -141,7 +140,6 @@ target "vegito-android-emulator" {
     ] : [],
     [
       LOCAL_ANDROID_EMULATOR_IMAGE_LATEST,
-      VEGITO_DOCKER_DEBIAN_DESKTOP_X_CONTEXT
     ]
   )
   cache-to = concat(
